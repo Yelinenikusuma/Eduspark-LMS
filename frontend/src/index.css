@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #090d18;
+    color: #f8fafc;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+}
+
+@layer components {
+  body {
+    background: #090d18;
+  }
+
+  .bg-brand-bg {
+    background-color: #090d18 !important;
+  }
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Dark-theme consistency for shared and existing page surfaces */
+.bg-white,
+.bg-slate-50,
+.bg-slate-100,
+.bg-slate-200\/90,
+.bg-blue-50,
+.bg-blue-50\/40,
+.bg-amber-50,
+.bg-emerald-50,
+.bg-rose-50,
+.bg-indigo-50 {
+  background-color: #111827 !important;
+}
+
+.bg-white\/95,
+.bg-white\/10,
+.bg-white\/0,
+.bg-brand-bg {
+  background-color: #090d18 !important;
+}
+
+.border-slate-100,
+.border-slate-200,
+.border-slate-200\/80,
+.border-slate-300,
+.border-blue-100,
+.border-indigo-100 {
+  border-color: #1f2937 !important;
+}
+
+.text-brand-text,
+.text-slate-700,
+.text-slate-600,
+.text-slate-500,
+.text-slate-400 {
+  color: #f8fafc !important;
+}
+
+.text-brand-muted,
+.text-slate-300,
+.text-slate-200 {
+  color: #a6b0c3 !important;
+}
+
+.text-brand-navy,
+.text-blue-800,
+.text-blue-700,
+.text-indigo-700 {
+  color: #93c5fd !important;
+}
+
+.bg-slate-900 {
+  background-color: #0b1020 !important;
+}
+
+thead,
+tbody tr {
+  background-color: #111827;
+}
+
+table {
+  color: #f8fafc;
+}
+
+input,
+select,
+textarea {
+  color-scheme: dark;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+}
