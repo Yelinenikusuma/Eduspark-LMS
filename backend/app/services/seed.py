@@ -57,13 +57,39 @@ def seed_database(db: Session) -> None:
     student_role = db.query(Role).filter(Role.name == "student").first()
 
     # 2. Super Admin – Kusuma
-    kusuma = db.query(User).filter(User.email == settings.ADMIN_EMAIL.lower()).first()
+        # 2. Super Admin
+    # Preserve an existing Super Admin account.
+    kusuma = (
+        db.query(User)
+        .filter(User.role_id == admin_role.id)
+        .first()
+    )
+
+    # Create Super Admin only when one does not already exist.
     if not kusuma:
+        required_fields = {
+            "ADMIN_FULL_NAME": settings.ADMIN_FULL_NAME,
+            "ADMIN_EMAIL": settings.ADMIN_EMAIL,
+            "ADMIN_PASSWORD": settings.ADMIN_PASSWORD,
+            "ADMIN_PHONE": settings.ADMIN_PHONE,
+        }
+
+        missing_fields = [
+            key for key, value in required_fields.items()
+            if not value or not value.strip()
+        ]
+
+        if missing_fields:
+            raise RuntimeError(
+                "Missing Super Admin configuration: "
+                + ", ".join(missing_fields)
+            )
+
         kusuma = User(
             role_id=admin_role.id,
-            full_name=settings.ADMIN_FULL_NAME,
-            email=settings.ADMIN_EMAIL.lower(),
-            phone=settings.ADMIN_PHONE,
+            full_name=settings.ADMIN_FULL_NAME.strip(),
+            email=settings.ADMIN_EMAIL.strip().lower(),
+            phone=settings.ADMIN_PHONE.strip(),
             password_hash=hash_password(settings.ADMIN_PASSWORD),
             status="approved",
             is_active=True,
